@@ -23,7 +23,7 @@ a.step-scroll { color: inherit; }
 }
 @media (min-width: 960px) and (max-width: 1359px) {
   #header .s-header-type-1__link { font-size: 15px; }
-  #header .s-header-type-1__link-item { margin-left: 14px; }
+  #header .s-header-type-1__link-item { margin-left: 11px; }
   #header .s-header-type-1__link-wrapper + .s-header-type-1__button { margin-left: 20px; }
 }
 
@@ -74,3 +74,13 @@ details.s-faq-type-3__question::after { content: none; }
 .sb-input__field:not(:placeholder-shown) ~ .sb-input__placeholder,
 .sb-input__field:focus ~ .sb-input__placeholder { top: -12px; font-weight: 100; font-size: 12px; line-height: 20px; }
 .sb-input__wrapper .sb-input__placeholder { overflow: visible; }
+
+/* Поле-ловушка для ботов */
+.rts-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+.s-footer-pinned-type-1__close { padding: 0; border: 0; color: inherit; }
+.s-footer-pinned-type-1:not(.js-banner-open) { visibility: hidden; }
+@media (max-width: 959px) { .s-footer-pinned-type-1 .s-footer-pinned-type-1__button { margin-left: 0; } }
+/* Кнопка-контур в шапке: белый текст на жёлтом не читался */
+#header .s-header-type-1__button.sb-button-type_bordered { color: #111 !important; }
+@media (max-width: 959px) { #header .s-header-type-1__menu .s-header-type-1__button.sb-button-type_bordered { color: #fff !important; } }
