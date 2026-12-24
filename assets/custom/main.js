@@ -50,8 +50,8 @@
     });
   }
 
-  // Заявка считается отправленной, только если send.php ответил {"ok": true}.
-  // На хостинге без PHP посетитель увидит контакты для связи.
+  // Заявка считается отправленной, только если Worker ответил {"ok": true}.
+  // Если Worker недоступен или не настроен, посетитель увидит контакты для связи.
   function initForm(form) {
     var success = form.querySelector('[data-form-success]');
     var error = form.querySelector('[data-form-error]');

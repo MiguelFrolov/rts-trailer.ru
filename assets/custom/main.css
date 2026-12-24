@@ -84,3 +84,6 @@ details.s-faq-type-3__question::after { content: none; }
 /* Кнопка-контур в шапке: белый текст на жёлтом не читался */
 #header .s-header-type-1__button.sb-button-type_bordered { color: #111 !important; }
 @media (max-width: 959px) { #header .s-header-type-1__menu .s-header-type-1__button.sb-button-type_bordered { color: #fff !important; } }
+
+.rts-more { display: inline-block; margin-top: 12px; color: #111; text-underline-offset: .2em; }
+.rts-policy { color: #565555; }
