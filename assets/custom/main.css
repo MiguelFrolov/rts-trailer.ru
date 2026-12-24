@@ -195,12 +195,34 @@ details.s-faq-type-3__question::after { content: none; }
 @media screen and (prefers-reduced-motion: no-preference) {
   .rts-wait { opacity: 0; }
   .rts-in { animation: rts-rise .6s cubic-bezier(.2, .7, .3, 1) backwards; }
-  .rts-model__photos img.rts-in:nth-child(2) { animation-delay: .1s; }
-  .rts-model__photos img.rts-in:nth-child(3) { animation-delay: .2s; }
-  .rts-social__item.rts-in { animation: rts-from-left .7s cubic-bezier(.2, .7, .3, 1) backwards; }
+  .rts-social__item.rts-in { animation: rts-from-left .7s cubic-bezier(.2, .7, .3, 1) backwards; animation-delay: 0s !important; }
   .rts-social__item_vk.rts-in { animation-name: rts-from-right; }
-  .rts-model__photos img { transition: scale .5s, clip-path .5s; clip-path: inset(0); }
-  .rts-model__photos:hover img { scale: 1.05; clip-path: inset(2.381%); }
+  .rts-photo { transition: scale .5s, clip-path .5s; }
+  .rts-model__photos .rts-photo { clip-path: inset(0); }
+  .rts-photo:hover { scale: 1.05; }
+  .rts-model__photos .rts-photo:hover { clip-path: inset(2.381%); }
 }
 @keyframes rts-from-left { from { opacity: 0; translate: -80px 0; } }
 @keyframes rts-from-right { from { opacity: 0; translate: 80px 0; } }
+
+/* Просмотр фото */
+.rts-photo { cursor: zoom-in; }
+.rts-photo:focus-visible, a:focus-visible > .rts-photo { outline: 3px solid #f5be41; outline-offset: -3px; }
+html:has(.rts-viewer[open]) { overflow: hidden; scrollbar-gutter: stable; }
+.rts-viewer { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: rgba(17, 17, 17, .94); color: #fff; }
+.rts-viewer[open] { display: flex; align-items: center; justify-content: center; }
+.rts-viewer::backdrop { background: none; }
+.rts-viewer__photo { display: block; flex: none; }
+.rts-viewer__button { position: absolute; display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; padding: 0; border: 0; border-radius: 50%; background: #f5be41; color: #111; cursor: pointer; }
+.rts-viewer__button:hover { background: #fff; }
+.rts-viewer__button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.rts-viewer__prev { left: 20px; top: calc(50% - 26px); }
+.rts-viewer__next { right: 20px; top: calc(50% - 26px); }
+.rts-viewer__close { top: 16px; right: 20px; }
+.rts-viewer__counter { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); font: 16px/24px "PT Root UI", Arial, sans-serif; }
+.rts-viewer_single .rts-viewer__prev, .rts-viewer_single .rts-viewer__next { display: none; }
+@media (max-width: 767px) {
+  .rts-viewer__prev, .rts-viewer__next { top: auto; bottom: 16px; }
+}
+@media (prefers-reduced-motion: no-preference) { .rts-viewer[open] { animation: rts-fade .25s; } }
+@keyframes rts-fade { from { opacity: 0; } }
