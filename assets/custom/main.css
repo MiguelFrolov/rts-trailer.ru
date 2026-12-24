@@ -15,6 +15,9 @@ html { scroll-padding-top: var(--rts-header-h); }
 .s-header-type-1__burger { padding: 0; border: 0; background: none; color: #111; }
 a.step-scroll { color: inherit; }
 
+/* Логотип: размер задан явно, иначе часть браузеров показывает файл в натуральную величину и обрезает */
+#header .sb-logotype-wrapper__image { flex: none; width: 101px; height: 54px; max-width: none; max-height: none; }
+
 /* Одна строка: логотип, продукты по центру, кнопка. Вопросы и контакты на компьютере в подвале */
 @media (min-width: 960px) {
   #header .sb-container { box-sizing: border-box; width: 100%; max-width: 1200px; padding: 0 24px; }
