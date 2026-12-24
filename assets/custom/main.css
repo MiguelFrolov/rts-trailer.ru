@@ -56,6 +56,7 @@ a.step-scroll { color: inherit; }
 .rts-specs__table { margin: 0; }
 .rts-specs__table > div { display: flex; justify-content: space-between; gap: 16px; padding: 6px 0; border-bottom: 1px solid #e7e8ea; }
 .rts-specs__table dd { margin: 0; color: #111; white-space: nowrap; }
+.rts-specs__note { margin: 32px 0 0; color: #111; font-weight: 700; text-align: center; }
 
 /* FAQ на <details> */
 details.s-faq-type-3__question::before,
@@ -73,14 +74,6 @@ details.s-faq-type-3__question::after { content: none; }
 .s-header-type-1__burger:focus-visible,
 .s-faq-type-3__question summary:focus-visible { outline: 2px solid #111; outline-offset: 4px; }
 
-/* Подпись поля не накладывается на введённый текст */
-.sb-input__field:not(:placeholder-shown) ~ .sb-input__placeholder,
-.sb-input__field:focus ~ .sb-input__placeholder { top: -12px; font-weight: 100; font-size: 12px; line-height: 20px; }
-.sb-input__wrapper .sb-input__placeholder { overflow: visible; }
-
-/* Поле-ловушка для ботов */
-.rts-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-
 .s-footer-pinned-type-1__close { padding: 0; border: 0; color: inherit; }
 .s-footer-pinned-type-1:not(.js-banner-open) { visibility: hidden; }
 @media (max-width: 959px) { .s-footer-pinned-type-1 .s-footer-pinned-type-1__button { margin-left: 0; } }
@@ -89,4 +82,12 @@ details.s-faq-type-3__question::after { content: none; }
 @media (max-width: 959px) { #header .s-header-type-1__menu .s-header-type-1__button.sb-button-type_bordered { color: #fff !important; } }
 
 .rts-more { display: inline-block; margin-top: 12px; color: #111; text-underline-offset: .2em; }
+.rts-contact { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.rts-contact__button { box-sizing: border-box; width: 100%; max-width: 320px; padding: 13px 20px; border: 2px solid #111; border-radius: 50px; background: #111; color: #fff; font-size: 16px; line-height: 22px; text-align: center; text-decoration: none; transition: opacity .2s; }
+.rts-contact__button_mail { background: transparent; color: #111; }
+.rts-contact__button:hover { opacity: .8; }
 .rts-policy { color: #565555; }
+
+.rts-footer { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; padding: 20px 16px; background: #000; color: #b5b5b5; font: 14px/20px "PT Root UI", Arial, sans-serif; text-align: center; }
+.rts-footer a { color: inherit; text-underline-offset: .2em; }
+.rts-footer a:hover { color: #fff; }
