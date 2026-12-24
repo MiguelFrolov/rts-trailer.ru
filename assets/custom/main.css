@@ -26,6 +26,9 @@ a.step-scroll { color: inherit; }
   #header .s-header-type-1__link-item { margin-left: 11px; }
   #header .s-header-type-1__link-wrapper + .s-header-type-1__button { margin-left: 20px; }
 }
+@media (min-width: 960px) and (max-width: 1099px) {
+  #header .s-header-type-1__button { padding-left: 14px; padding-right: 14px; font-size: 14px; white-space: nowrap; }
+}
 
 /* Мобильное меню */
 @media (max-width: 959px) {
