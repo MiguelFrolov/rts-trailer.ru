@@ -1,0 +1,76 @@
+/* Правки главной страницы поверх стилей конструктора. */
+
+:root { --rts-header-h: 86px; }
+@media (min-width: 640px) { :root { --rts-header-h: 102px; } }
+@media (min-width: 960px) { :root { --rts-header-h: 88px; } }
+@media (min-width: 1360px) { :root { --rts-header-h: 96px; } }
+
+html { scroll-behavior: smooth; scroll-padding-top: var(--rts-header-h); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Шапка: занимает место в потоке и не перекрывает первый экран */
+.site-wrapper { overflow: visible; overflow-x: clip; }
+#header { position: sticky; top: 0; z-index: 99; }
+.s-main-type-3 { min-height: calc(100vh - var(--rts-header-h)); }
+.s-header-type-1__burger { padding: 0; border: 0; background: none; color: #111; }
+a.step-scroll { color: inherit; }
+
+@media (min-width: 960px) {
+  #header .s-header-type-1__wrapper { min-height: var(--rts-header-h); padding: 16px 0; }
+  #header .sb-logotype-wrapper { width: auto; }
+  #header .s-header-type-1__link-wrapper { flex-wrap: nowrap; }
+  #header .s-header-type-1__link { white-space: nowrap; }
+}
+@media (min-width: 960px) and (max-width: 1359px) {
+  #header .s-header-type-1__link { font-size: 15px; }
+  #header .s-header-type-1__link-item { margin-left: 14px; }
+  #header .s-header-type-1__link-wrapper + .s-header-type-1__button { margin-left: 20px; }
+}
+
+/* Мобильное меню */
+@media (max-width: 959px) {
+  #header.rts-menu-open { overflow: visible; }
+  .s-header-type-1__menu-wrapper:not(.js-menu_open) { visibility: hidden; }
+  .s-header-type-1__menu-wrapper .sb-background { background: #f5be41; opacity: 1; }
+  #header .s-header-type-1__menu .s-header-type-1__button { background-color: #111 !important; color: #fff !important; }
+  .s-header-type-1__menu-wrapper { color: #111; }
+  body.rts-no-scroll { overflow: hidden; }
+}
+
+/* Галереи: колонки без скрипта */
+.s-gallery-bricks-type-1__wrapper { column-gap: 0; }
+.s-gallery-bricks-type-1__wrapper .s-gallery-bricks-type-1__item { width: 100%; break-inside: avoid; }
+@media (min-width: 640px) { .s-gallery-bricks-type-1__wrapper { column-count: 2; } }
+@media (min-width: 960px) { .s-gallery-bricks-type-1__wrapper { column-count: 3; } }
+
+/* Характеристики */
+.rts-specs { display: grid; margin-top: 32px; gap: 32px 48px; color: #565555; text-align: left; }
+@media (min-width: 640px) { .rts-specs { grid-template-columns: 1fr 1fr; } }
+.rts-specs__title { margin: 0 0 12px; padding-bottom: 8px; border-bottom: 2px solid #f5be41; color: #111; font-size: 1.25em; line-height: 1.3; }
+.rts-specs__list { margin: 0; padding: 0; list-style: none; }
+.rts-specs__list li { position: relative; margin: 0 0 6px; padding-left: 18px; }
+.rts-specs__list li::before { content: ""; position: absolute; top: .6em; left: 0; width: 6px; height: 6px; border-radius: 50%; background: #f5be41; }
+.rts-specs__table { margin: 0; }
+.rts-specs__table > div { display: flex; justify-content: space-between; gap: 16px; padding: 6px 0; border-bottom: 1px solid #e7e8ea; }
+.rts-specs__table dd { margin: 0; color: #111; white-space: nowrap; }
+
+/* FAQ на <details> */
+details.s-faq-type-3__question::before,
+details.s-faq-type-3__question::after { content: none; }
+.s-faq-type-3__question summary { position: relative; list-style: none; cursor: pointer; }
+.s-faq-type-3__question summary::-webkit-details-marker { display: none; }
+.s-faq-type-3__question summary::before,
+.s-faq-type-3__question summary::after { content: ""; position: absolute; top: 50%; right: 0; width: 24px; height: 2px; margin-top: -1px; background: currentColor; transition: transform .3s; }
+.s-faq-type-3__question summary::after { transform: rotate(90deg); }
+.s-faq-type-3__question[open] summary::after { transform: none; }
+.s-faq-type-3__question .s-faq-type-3__ask,
+.s-faq-type-3__question .s-faq-type-3__answer { text-align: left; }
+.s-faq-type-3__question .s-faq-type-3__answer { height: auto; }
+
+.s-header-type-1__burger:focus-visible,
+.s-faq-type-3__question summary:focus-visible { outline: 2px solid #111; outline-offset: 4px; }
+
+/* Подпись поля не накладывается на введённый текст */
+.sb-input__field:not(:placeholder-shown) ~ .sb-input__placeholder,
+.sb-input__field:focus ~ .sb-input__placeholder { top: -12px; font-weight: 100; font-size: 12px; line-height: 20px; }
+.sb-input__wrapper .sb-input__placeholder { overflow: visible; }
