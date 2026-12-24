@@ -1,8 +1,12 @@
 (function () {
   var header = document.getElementById('header');
   if (header) initMenu(header);
-  var banner = document.getElementById('footer-pinned');
-  if (banner) initBanner(banner);
+
+  window.addEventListener('load', function () {
+    var target = location.hash && document.getElementById(location.hash.slice(1));
+    if (target && window.scrollY === 0) target.scrollIntoView();
+    document.documentElement.classList.add('rts-loaded');
+  });
 
   function initMenu(header) {
     var burger = header.querySelector('.js-burger');
@@ -33,18 +37,6 @@
     });
     window.matchMedia('(min-width: 960px)').addEventListener('change', function () {
       setMenu(false);
-    });
-  }
-
-  // Нижняя плашка «Связаться»: после закрытия не показываем до конца сеанса.
-  function initBanner(banner) {
-    var key = 'rts-banner-closed';
-    var closed = false;
-    try { closed = sessionStorage.getItem(key) === '1'; } catch (e) {}
-    if (!closed) banner.classList.add('js-banner-open');
-    banner.querySelector('.js-footer-close').addEventListener('click', function () {
-      banner.classList.remove('js-banner-open');
-      try { sessionStorage.setItem(key, '1'); } catch (e) {}
     });
   }
 })();
